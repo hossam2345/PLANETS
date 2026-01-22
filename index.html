@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: 0.5s;
+        }
+
+        :root {
+            --pad: 40px;
+        }
+
+        body {
+            background-image: url(stars1.png), linear-gradient(#01012e, #240019);
+            animation: name 10s infinite linear;
+            background-repeat: repeat;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: safe center;
+            overflow-x: hidden;
+            padding: 15px;
+        }
+
+
+        @keyframes name {
+            0% {
+                background-position-x: 0;
+            }
+
+            100% {
+                background-position-x: -2049px;
+            }
+        }
+
+        #intro {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            width: min(970px, 70%);
+            place-items: center;
+            height: fit-content;
+            min-height: 300px;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 1.5s;
+            animation: intro 1s;
+        }
+
+        @keyframes intro {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #intro h2 {
+            font-size: 1.6rem;
+            color: rgba(255, 255, 255, 0.758);
+            text-align: center;
+        }
+
+        #intro h3 {
+            margin-top: 30px;
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.6);
+
+        }
+
+        #intro hr {
+            margin-top: 25px;
+            width: 80%;
+            border: rgba(255, 255, 255, 0.581) solid 2px;
+            border-radius: 10px;
+        }
+
+        .sun {
+            place-items: center;
+            margin-top: 20px;
+        }
+
+        .pic {
+            background-image: url(stars-1436950_1280.jpg);
+            border: 2px solid white;
+            width: 150px;
+            place-items: center;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .pic:hover {
+            scale: 1.08;
+            cursor: pointer;
+        }
+
+        .pic:hover img {
+            rotate: -160deg;
+        }
+
+        #intro:has(.pic:hover) .pic:not(:hover) {
+            opacity: 0.5;
+        }
+
+        #intro:has(.pic:hover) .text {
+            opacity: 0.5;
+        }
+
+        .pic img {
+            object-fit: contain;
+            height: 80px;
+            width: 130px;
+        }
+
+        .text {
+            text-align: center;
+            font-size: 1.26rem;
+            color: white;
+        }
+
+        .planets {
+            place-items: center;
+            margin-top: 10px;
+            display: grid;
+            width: 90%;
+            column-gap: 20px;
+            row-gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .planets .pic {
+            width: 150px;
+        }
+
+        #Sun,
+        #Mercury,
+        #Venus,
+        #Earth,
+        #Mars,
+        #Jupiter,
+        #Saturn,
+        #Uranus,
+        #Neptune {
+            animation: none;
+            display: none;
+            transform: translateX(2000px);
+            transition: 1.5s;
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            width: min(900px, 95%);
+            place-items: center;
+            height: fit-content;
+            min-height: 300px;
+            padding-inline: 20px;
+            padding-block: var(--pad);
+            border-radius: 10px;
+            text-align: center;
+            transition: 1.5s;
+        }
+
+        @media (max-width:750px) {
+            .photo-title {
+                align-items: center;
+                flex-direction: column;
+            }
+        }
+
+        .photo {
+            border-radius: 10px;
+            height: 240px;
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .photo img {
+
+
+            object-fit: contain;
+            width: 280px;
+            height: 200px;
+            animation: rotation 10s linear infinite;
+        }
+
+        .photo-title {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        @keyframes rotation {
+            100% {
+                rotate: 360deg;
+            }
+        }
+
+        .photo .l {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border-radius: 10px;
+            height: fit-content;
+            background: url(stars-1436950_1280.jpg), #01012e;
+        }
+
+        .photo h3 {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .title {
+            flex: 1;
+            place-content: center;
+            min-width: 300px;
+            color: rgba(255, 255, 255, 0.758);
+            text-align: center;
+            place-items: center;
+            vertical-align: middle;
+        }
+
+        .title h2 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .btn button {
+            margin-top: 25px;
+            transition: 0.4s;
+            background: white;
+            width: fit-content;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn button:hover {
+            scale: 1.09;
+            cursor: pointer;
+            background-color: black;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <section id="intro">
+        <h2>اهلا بك في موقع لاستكشاف كواكب المحموعة الشحسية</h2>
+        <h3>ماهو الموقع الذي تريد اسنكشافه اليوم؟</h3>
+        <hr>
+        <div class="sun" onclick="the_sun()">
+            <div class="pic">
+                <img src="eg.png" alt="">
+            </div>
+            <div class="text">
+                <h4>الشمس</h4>
+            </div>
+        </div>
+        <div class="planets">
+            <div class="mercury" onclick="Mercury()">
+                <div class="pic">
+                    <img src="mercury.png" alt="">
+                </div>
+                <div class="text">
+                    <h4>عطارد</h4>
+                </div>
+            </div>
+            <div class="venus" onclick="Venus()">
+                <div class="pic">
+                    <img src="venus.png" alt="">
+
+                </div>
+                <div class="text">
+                    <h4>الزهرة</h4>
+                </div>
+            </div>
+            <div class="earth">
+                <div class="pic" onclick="Earth()">
+                    <img src="earth.png" alt="">
+
+                </div>
+                <div class="text">
+                    <h4>الارض</h4>
+                </div>
+            </div>
+            <div class="mars">
+                <div class="pic" onclick="Mars()">
+                    <img src="C454F5A6-536E-4C9F-AA6AF354BB85A85B_source.png" alt="">
+
+                </div>
+                <div class="text">
+                    <h4>المريخ</h4>
+                </div>
+            </div>
+            <div class="jupiter">
+                <div class="pic" onclick="Jupiter()">
+                    <img src="Jupiter.png" alt="">
+
+                </div>
+                <div class="text">
+                    <h4>المشترى</h4>
+                </div>
+            </div>
+            <div class="saturn">
+                <div class="pic" onclick="Saturn()">
+                    <img src="Saturn.png" alt="">
+
+                </div>
+                <div class="text">
+                    <h4>زحل</h4>
+                </div>
+            </div>
+            <div class="uranus">
+                <div class="pic" onclick="Uranus()">
+                    <img src="330px-Uranus_Voyager2_color_calibrated.png" alt="">
+
+                </div>
+                <div class="text">
+                    <h4>اورانوس</h4>
+                </div>
+            </div>
+            <div class="neptune">
+                <div class="pic" onclick="Neptune()">
+                    <img src="neptune.png" alt="">
+
+                </div>
+                <div class="text">
+                    <h4>نيبتون</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="Sun">
+        <div class="photo-title">
+            <div class="title">
+                <h2>الشمس</h2>
+                <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.6; font-size: 1.1rem; margin-bottom: 20px;">
+                    الشمس هي المكون الرئيسي للمجموعة الشمسية، وهي نجم من فئة "القزم الأصفر" يقع في مركز نظامنا الكوكبي.
+                    تشكل كتلتها حوالي 99.8% من كتلة المجموعة الشمسية بأكملها.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr;gap: 10%; text-align: right; color: white;">
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">درجة الحرارة</span>
+                        <strong>5,500°C</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">العمر التقريبي</span>
+                        <strong>4.6 مليار سنة</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1);width: min(400px,95%); padding: 10px; border-radius: 8px;">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">المكونات</span>
+                        <strong>هيدروجين وهليوم</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">البعد عن الأرض</span>
+                        <strong>150 مليون كم</strong>
+                    </div>
+                </div>
+
+                <p style="margin-top: 20px; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+                    * ضوء الشمس يستغرق 8 دقائق و20 ثانية ليصل إلينا.
+                </p>
+                <h4>الشمس مهم جدا لاعتدال درجة حرارة الارض,خد فطيرك</h4>
+            </div>
+
+            <div class="photo">
+                <div class="l">
+                    <img src="eg.png" alt="الشمس">
+
+                </div>
+                <h3>هذه الصورة للشمس هي صورة غير حقيقية بل هي هلوثة من دماغك العِكر</h3>
+                <div class="btn" style="text-align: center;">
+                    <button onclick="location.reload()">
+                        عودة للرئيسية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="Mercury">
+        <div class="photo-title">
+            <div class="title">
+                <h2>عطارد</h2>
+                <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.6; font-size: 1.1rem; margin-bottom: 20px;">
+                    الشمس هي المكون الرئيسي للمجموعة الشمسية، وهي نجم من فئة "القزم الأصفر" يقع في مركز نظامنا الكوكبي.
+                    تشكل كتلتها حوالي 99.8% من كتلة المجموعة الشمسية بأكملها.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10%; text-align: right; color: white;">
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">درجة الحرارة</span>
+                        <strong>5,500°C</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">العمر التقريبي</span>
+                        <strong>4.6 مليار سنة</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1);width: min(400px,95%); padding: 10px; border-radius: 8px;">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">المكونات</span>
+                        <strong>هيدروجين وهليوم</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">البعد عن الأرض</span>
+                        <strong>150 مليون كم</strong>
+                    </div>
+                </div>
+
+                <p style="margin-top: 20px; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+                    * ضوء الشمس يستغرق 8 دقائق و20 ثانية ليصل إلينا.
+                </p>
+                <h4>الشمس مهم جدا لاعتدال درجة حرارة الارض,خد فطيرك</h4>
+            </div>
+
+            <div class="photo">
+                <div class="l">
+                    <img src="mercury.png" alt="عطارد">
+
+                </div>
+                <h3>هذه الصورة لعطارد هي صورة غير حقيقية بل هي هلوثة من دماغك العِكر</h3>
+                <div class="btn" style="text-align: center;">
+                    <button onclick="location.reload()">
+                        عودة للرئيسية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="Venus">
+        <div class="photo-title">
+            <div class="title">
+                <h2>الزهرة</h2>
+                <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.6; font-size: 1.1rem; margin-bottom: 20px;">
+                    الزهرة هو كوكب صخري يُعتبر الأقرب إلى الأرض في الحجم والكثافة، لكنه أكثر حرارة بكثير بسبب غلافه
+                    الجوي الكثيف.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10%; text-align: right; color: white;">
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">درجة الحرارة</span>
+                        <strong>≈ 462°C</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">القطر</span>
+                        <strong>12,104 كم</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1);width: min(400px,95%); padding: 10px; border-radius: 8px;">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">المكونات</span>
+                        <strong>ثاني أكسيد الكربون وغيوم الكبريت</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">البعد عن الشمس</span>
+                        <strong>108 مليون كم</strong>
+                    </div>
+                </div>
+
+                <p style="margin-top: 20px; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+                    * الزهرة مغطى بسحب كثيفة تمنع الرؤية السطحية.
+                </p>
+            </div>
+
+            <div class="photo">
+                <div class="l">
+                    <img src="venus.png" alt="الزهرة">
+
+                </div>
+                <h3>صورة تمثيلية للزهرة</h3>
+                <div class="btn" style="text-align: center;">
+                    <button onclick="location.reload()">
+                        عودة للرئيسية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="Earth">
+        <div class="photo-title">
+            <div class="title">
+                <h2>الأرض</h2>
+                <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.6; font-size: 1.1rem; margin-bottom: 20px;">
+                    الأرض هي الكوكب الوحيد المعروف بأنه يدعم الحياة، بغطاء مائي وغلاف جوي يحتوي الأكسجين.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10%; text-align: right; color: white;">
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">متوسط درجة الحرارة</span>
+                        <strong>≈ 15°C</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">القطر</span>
+                        <strong>12,742 كم</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1);width: min(400px,95%); padding: 10px; border-radius: 8px;">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">المكونات</span>
+                        <strong>صخور، ماء، غلاف جوي غني بالأكسجين</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">البعد عن الشمس</span>
+                        <strong>150 مليون كم</strong>
+                    </div>
+                </div>
+
+                <p style="margin-top: 20px; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+                    * الأرض لديها قمر طبيعي واحد معروف وهو القمر.
+                </p>
+            </div>
+
+            <div class="photo">
+                <div class="l">
+                    <img src="earth.png" alt="الأرض">
+
+                </div>
+                <h3>صورة للأرض من الفضاء</h3>
+                <div class="btn" style="text-align: center;">
+                    <button onclick="location.reload()">
+                        عودة للرئيسية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="Mars">
+        <div class="photo-title">
+            <div class="title">
+                <h2>المريخ</h2>
+                <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.6; font-size: 1.1rem; margin-bottom: 20px;">
+                    المريخ هو كوكب صخري أحمر اللون، موضوع اهتمام مهم لبعثات الاستكشاف والبحث عن آثار حياة سابقة.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10%; text-align: right; color: white;">
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">درجة الحرارة</span>
+                        <strong>≈ -60°C</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">القطر</span>
+                        <strong>6,779 كم</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1);width: min(400px,95%); padding: 10px; border-radius: 8px;">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">المكونات</span>
+                        <strong>صخور وحديد مؤكسد (مِنَح اللون الأحمر)</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">البعد عن الشمس</span>
+                        <strong>228 مليون كم</strong>
+                    </div>
+                </div>
+
+                <p style="margin-top: 20px; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+                    * للمريخ قمران صغيران: فوبوس وديموس.
+                </p>
+            </div>
+
+            <div class="photo">
+                <div class="l">
+                    <img src="C454F5A6-536E-4C9F-AA6AF354BB85A85B_source.png" alt="المريخ">
+
+                </div>
+                <h3>صورة تمثيلية للمريخ</h3>
+                <div class="btn" style="text-align: center;">
+                    <button onclick="location.reload()">
+                        عودة للرئيسية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="Jupiter">
+        <div class="photo-title">
+            <div class="title">
+                <h2>المشترى</h2>
+                <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.6; font-size: 1.1rem; margin-bottom: 20px;">
+                    المشترى هو أكبر كواكب المجموعة الشمسية، عملاق غازي ذو حلقات ضعيفة والعديد من الأقمار.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10%; text-align: right; color: white;">
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">القطر</span>
+                        <strong>139,820 كم</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">التركيب</span>
+                        <strong>هيدروجين وهليوم</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1);width: min(400px,95%); padding: 10px; border-radius: 8px;">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">عدد الأقمار المعروفة</span>
+                        <strong>أكثر من 79</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">البعد عن الشمس</span>
+                        <strong>778 مليون كم</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="photo">
+                <div class="l">
+                    <img src="Jupiter.png" alt="المشترى">
+
+                </div>
+                <h3>صورة تمثيلية للمشترى</h3>
+                <div class="btn" style="text-align: center;">
+                    <button onclick="location.reload()">
+                        عودة للرئيسية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="Saturn">
+        <div class="photo-title">
+            <div class="title">
+                <h2>زحل</h2>
+                <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.6; font-size: 1.1rem; margin-bottom: 20px;">
+                    زحل معروف بحلقاته الواسعة، وهو عملاق غازي يشبه المشترى في تركيبه لكنه أقل كثافة.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10%; text-align: right; color: white;">
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">القطر</span>
+                        <strong>116,460 كم</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">التركيب</span>
+                        <strong>هيدروجين وهليوم</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1);width: min(400px,95%); padding: 10px; border-radius: 8px;">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">الحلقات</span>
+                        <strong>موجودة وواضحة</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">البعد عن الشمس</span>
+                        <strong>1.43 مليار كم</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="photo">
+                <div class="l">
+                    <img src="Saturn.png" alt="زحل">
+
+                </div>
+                <h3>صورة تمثيلية لزحل</h3>
+                <div class="btn" style="text-align: center;">
+                    <button onclick="location.reload()">
+                        عودة للرئيسية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="Uranus">
+        <div class="photo-title">
+            <div class="title">
+                <h2>اورانوس</h2>
+                <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.6; font-size: 1.1rem; margin-bottom: 20px;">
+                    اورانوس هو عملاق جليدي ذو لون أزرق مائل للأخضر، يتميز بدوران مائل للغاية حول محوره.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10%; text-align: right; color: white;">
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">القطر</span>
+                        <strong>50,724 كم</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">التركيب</span>
+                        <strong>ماء، أمونيا، ميثان (جليد)</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1);width: min(400px,95%); padding: 10px; border-radius: 8px;">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">الميل المحوري</span>
+                        <strong>≈ 98° (ميلان كبير)</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">البعد عن الشمس</span>
+                        <strong>2.87 مليار كم</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="photo">
+                <div class="l">
+                    <img src="330px-Uranus_Voyager2_color_calibrated.png" alt="اورانوس">
+
+                </div>
+                <h3>صورة تمثيلية لاورانوس</h3>
+                <div class="btn" style="text-align: center;">
+                    <button onclick="location.reload()">
+                        عودة للرئيسية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="Neptune">
+        <div class="photo-title">
+            <div class="title">
+                <h2>نيبتون</h2>
+                <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.6; font-size: 1.1rem; margin-bottom: 20px;">
+                    نيبتون هو أبعد كوكب معروف في النظام الشمسي التقليدي، وهو عملاق جليدي يتسم برياح شديدة.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10%; text-align: right; color: white;">
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">القطر</span>
+                        <strong>49,244 كم</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">التركيب</span>
+                        <strong>ماء وأمونيا وميثان (جليد)</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1);width: min(400px,95%); padding: 10px; border-radius: 8px;">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">الرياح</span>
+                        <strong>شديدة جداً</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; width: min(400px,95%);">
+                        <span style="display: block; font-size: 0.9rem; color: #aaa;">البعد عن الشمس</span>
+                        <strong>4.5 مليار كم</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="photo">
+                <div class="l">
+                    <img src="neptune.png" alt="نيبتون">
+
+                </div>
+                <h3>صورة تمثيلية لنيبتون</h3>
+                <div class="btn" style="text-align: center;">
+                    <button onclick="location.reload()">
+                        عودة للرئيسية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        const intro = document.getElementById("intro")
+        function the_sun() {
+            intro.style.transform = "translateX(-2000px)"
+            setTimeout(() => {
+                intro.style.display = "none"
+                document.getElementById("Sun").style.display = "block"
+            }, 1000);
+            setTimeout(() => {
+                document.getElementById("Sun").style.transform = "translateX(0px)"
+            }, 1100);
+        }
+        function Mercury() {
+            intro.style.transform = "translateX(-2000px)"
+            setTimeout(() => {
+                intro.style.display = "none"
+                document.getElementById("Mercury").style.display = "block"
+            }, 1000);
+            setTimeout(() => {
+                document.getElementById("Mercury").style.transform = "translateX(0px)"
+            }, 1100);
+        }
+        function Venus() {
+            intro.style.transform = "translateX(-2000px)"
+            setTimeout(() => {
+                intro.style.display = "none"
+                document.getElementById("Venus").style.display = "block"
+            }, 1000);
+            setTimeout(() => {
+                document.getElementById("Venus").style.transform = "translateX(0px)"
+            }, 1100);
+        }
+        function Earth() {
+            intro.style.transform = "translateX(-2000px)"
+            setTimeout(() => {
+                intro.style.display = "none"
+                document.getElementById("Earth").style.display = "block"
+            }, 1000);
+            setTimeout(() => {
+                document.getElementById("Earth").style.transform = "translateX(0px)"
+            }, 1100);
+        }
+        function Mars() {
+            intro.style.transform = "translateX(-2000px)"
+            setTimeout(() => {
+                intro.style.display = "none"
+                document.getElementById("Mars").style.display = "block"
+            }, 1000);
+            setTimeout(() => {
+                document.getElementById("Mars").style.transform = "translateX(0px)"
+            }, 1100);
+        }
+        function Jupiter() {
+            intro.style.transform = "translateX(-2000px)"
+            setTimeout(() => {
+                intro.style.display = "none"
+                document.getElementById("Jupiter").style.display = "block"
+            }, 1000);
+            setTimeout(() => {
+                document.getElementById("Jupiter").style.transform = "translateX(0px)"
+            }, 1100);
+        }
+        function Saturn() {
+            intro.style.transform = "translateX(-2000px)"
+            setTimeout(() => {
+                intro.style.display = "none"
+                document.getElementById("Saturn").style.display = "block"
+            }, 1000);
+            setTimeout(() => {
+                document.getElementById("Saturn").style.transform = "translateX(0px)"
+            }, 1100);
+        }
+        function Uranus() {
+            intro.style.transform = "translateX(-2000px)"
+            setTimeout(() => {
+                intro.style.display = "none"
+                document.getElementById("Uranus").style.display = "block"
+            }, 1000);
+            setTimeout(() => {
+                document.getElementById("Uranus").style.transform = "translateX(0px)"
+            }, 1100);
+        }
+        function Neptune() {
+            intro.style.transform = "translateX(-2000px)"
+            setTimeout(() => {
+                intro.style.display = "none"
+                document.getElementById("Neptune").style.display = "block"
+            }, 1000);
+            setTimeout(() => {
+                document.getElementById("Neptune").style.transform = "translateX(0px)"
+            }, 1100);
+        }
+    </script>
+</body>
+
+</html>
